@@ -48,8 +48,8 @@ export type Profile = {
 export const profile: Profile = {
   name: 'Riemeiereyoung V. Lumapay',
   firstName: 'Riem',
-  handle: 'AI Automation & AI Image/Video Ads Generation',
-  role: 'AI Automation & AI Image/Video Ads Generation',
+  handle: 'AI Agents, AI Automation & AI Image/Video Ads Generation',
+  role: 'AI Agents, AI Automation & AI Image/Video Ads Generation',
   avatarSrc: '/riem-portrait-suit.png',
   verifiedLabel: 'Portfolio profile',
   email: 'riemeiereyoung20@gmail.com',
