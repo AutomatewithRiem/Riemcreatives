@@ -4,7 +4,7 @@ import { useMemo } from 'react'
  * ToolsMarquee
  *
  * Horizontally scrolling strip of brand logos + labels for the tools you work with.
- * PLACEHOLDER - swap the list below for your own tools (icons live in public/icons/).
+ * Riem's tools; icons live in public/icons/.
  * The strip lives on the cream shader page, NOT inside a dark section.
  *
  * Implementation notes:
@@ -38,6 +38,12 @@ type Tool = {
 }
 
 export const tools: Tool[] = [
+ // Provider marks identify Seedance (ByteDance) and Veo (Google).
+ { name: 'Seedance', iconPath: '/icons/ai/bytedance-color.svg' },
+ { name: 'Kling', iconPath: '/icons/ai/kling-color.svg' },
+ { name: 'ChatGPT Image 2.0', iconPath: '/icons/openai.svg', color: '#000000' },
+ { name: 'Veo', iconPath: '/icons/googleworkspace.svg' },
+ { name: 'CapCut', iconPath: '/icons/capcut.png' },
  { name: 'HighLevel', iconPath: '/icons/gohighlevel.png' },
  { name: 'Zapier', iconPath: '/icons/ai/zapier.svg' },
  { name: 'n8n', iconPath: '/icons/ai/n8n.svg' },

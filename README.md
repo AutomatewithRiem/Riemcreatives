@@ -19,7 +19,8 @@ Open http://127.0.0.1:5173/. `npm run build` typechecks and creates `dist/`. `np
 - Projects, services, about and background: `src/components/ResumePages.tsx`
 - FAQs: `src/data/faqs.ts`
 - Personal styling: `src/styles/riem.css`
-- Portrait and original downloadable resume: `public/riem-portrait.png`, `public/riem-lumapay-resume.pdf`
+- Current portrait: `public/riem-portrait-suit.png`
+- Downloadable resume: `public/riem-lumapay-resume.pdf`, updated from `November Resume.pdf` on November 20, 2026. It highlights six months of AI video creation and two years of podcast editing for U.S. clients.
 
 The portfolio uses only resume-supported experience and project claims. The template's testimonial route is labeled **Background** and presents experience and a professional reference. No unsupported certifications or customer quotes were added. The two SVG project images are labeled process summaries, not product screenshots.
 
@@ -33,7 +34,7 @@ Browser checks covered 1440px desktop, 390px mobile and 320px mobile routes, lig
 
 ## Deploy with Cloudflare Pages
 
-Cloudflare Pages is the recommended free host for this Vite single-page app. Connect the GitHub repository `https://github.com/brewed-ops/portfolio-template.git` and use these build settings:
+The existing Cloudflare Pages project `riemcreatives` is connected to `https://github.com/AutomatewithRiem/Riemcreatives` and publishes to `https://riemcreatives.pages.dev` with these build settings:
 
 | Setting | Value |
 |---|---|
@@ -43,13 +44,13 @@ Cloudflare Pages is the recommended free host for this Vite single-page app. Con
 | Build output directory | `dist` |
 | Root directory | `/` |
 
-To set it up, sign in to Cloudflare, open **Workers & Pages**, choose **Create application** → **Pages** → **Connect to Git**, authorize GitHub, select `brewed-ops/portfolio-template`, and enter the settings above. Cloudflare will build and publish the site when you confirm the first deployment. Later pushes to `main` will trigger deployments automatically.
+Push reviewed changes to `main` to trigger the existing GitHub integration. Verify the corresponding production deployment in Cloudflare before treating an update as live. Both accounts are owned by `riemeiereyoung20@gmail.com`; the GitHub login is `AutomatewithRiem`.
 
 Cloudflare Pages serves `index.html` for application routes such as `/about`, `/projects`, and `/contact` when the deployed site has no top-level `404.html`; React Router handles those routes in the browser. Do not add a top-level `404.html` unless you intend to change this fallback behavior. No deployment-specific redirect file or environment variables are required. The contact form opens a mailto draft and does not need a server.
 
 The [Cloudflare Pages Free plan](https://www.cloudflare.com/plans/free/) is $0 for this static deployment and includes a `*.pages.dev` address, so a custom domain is optional. Buying a custom domain separately may cost money. Free-plan limits include 500 builds per month, one concurrent build, 20,000 files per site, and a 25 MiB maximum per file. See [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [serving pages and SPA behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/). Vercel Hobby is not recommended for a portfolio advertising freelance services: its current policy restricts Hobby to non-commercial personal use ([Vercel Hobby](https://vercel.com/docs/plans/hobby), [commercial usage](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage)).
 
-The site has not been published. The current website changes are still local and uncommitted; review and push them to the GitHub repository before connecting it for deployment. Keep the original license below and in `LICENSE`.
+Keep the original license below and in `LICENSE`.
 
 ---
 
@@ -141,3 +142,11 @@ The homepage Projects tile cycles through the dental and car rental process prev
 The homepage Projects tile opens a zooming dialog with an 80-second horizontal 3D carousel over the violet neural background. Hovering a page or focusing it with the keyboard pauses rotation; leaving resumes it in place. A Pause/Resume control supports touch users. Clicking a page opens its full scrollable preview; Back returns to the carousel, and Close/Escape restores homepage focus. Reduced motion displays a static project grid.
 
 The Projects route also includes a reflective three-page carousel, based on the supplied local video reference: a larger central preview, smaller side previews, violet edge lighting and floor reflections over the neural background. It advances every 4.2 seconds, pauses on page hover or keyboard focus, includes previous/next/dot/pause controls, and stops automatic advance for reduced motion. Every preview links to its matching project details.
+
+### AI Video Projects library
+
+`/ai-video-projects` follows the PowerPoints library layout from `pptsermon.pages.dev`, using the portfolio theme. It includes title search, collection filters, sorting, thumbnails, and a modal video player with previous/next controls and links to the originals.
+
+Six videos were imported from the owner's [AI VID GEN folder](https://drive.google.com/drive/folders/1Dg8QljHFnKV5UFYUBW8d3cfxHh4Io1cl) on November 20, 2026. The gallery displays five after removing “UGC Ads for TikTok” at the owner's request. `src/data/video-projects.ts` records the displayed videos' original filenames, Drive IDs, dimensions, durations, and file sizes. The complete videos are available as H.264/AAC MP4 web copies in `public/videos/`, scaled proportionally to a maximum of 1280 pixels on the longest edge with fast-start metadata. Original Drive files are unchanged. Posters are in `public/video-posters/`; the Walkthrough poster is a frame from 12 seconds into the video.
+
+This is a local snapshot of the folder, not a live Drive sync. To add a video, add its optimized MP4, poster, and metadata entry. Keep each web copy under [Cloudflare Pages' 25 MiB asset limit](https://developers.cloudflare.com/pages/platform/limits/#file-size), and retain the original Drive link for full-resolution viewing.

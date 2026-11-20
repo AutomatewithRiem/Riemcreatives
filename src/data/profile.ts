@@ -48,9 +48,9 @@ export type Profile = {
 export const profile: Profile = {
   name: 'Riemeiereyoung V. Lumapay',
   firstName: 'Riem',
-  handle: 'HighLevel CRM & AI Automation',
-  role: 'CRM & Automation Specialist',
-  avatarSrc: '/riem-portrait-polished.png',
+  handle: 'AI Automation & AI Image/Video Ads Generation',
+  role: 'AI Automation & AI Image/Video Ads Generation',
+  avatarSrc: '/riem-portrait-suit.png',
   verifiedLabel: 'Portfolio profile',
   email: 'riemeiereyoung20@gmail.com',
   location: 'Cebu, Philippines',
@@ -64,8 +64,8 @@ export const profile: Profile = {
   // Keep it short: two halves, 5-8 words total.
   displayName: { line1: 'More time for your vision.', line2: 'Less time on repetition.' },
   hero: {
-    body: 'I build connected systems that handle routine work and give you room to scale.',
-    portraitSrc: '/riem-portrait-polished.png',
+    body: 'I build connected systems that handle routine work and give you room to scale. I also create AI image and video ads designed to capture attention and turn interest into sales.',
+    portraitSrc: '/riem-portrait-suit.png',
     portraitAlt: 'Riemeiereyoung V. Lumapay',
   },
   socials: [

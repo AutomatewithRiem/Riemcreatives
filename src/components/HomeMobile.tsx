@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom'
-import { CaretRight, Stack, Coffee } from '@/components/slab'
+import { CaretRight, Stack, Coffee, FlowArrow } from '@/components/slab'
 import { profile } from '@/data/profile'
 import QuickMenu from './QuickMenu'
 import VisitCounter from './VisitCounter'
-import ProjectPageStack from './ProjectPageStack'
-import { openProjectGallery } from './ProjectGallery'
+import AIVideoArtwork from './AIVideoArtwork'
 
 /**
  * Home on a phone, the parts the rail and the bento used to carry:
@@ -50,11 +49,12 @@ export function HomeStats() {
 }
 
 const TILES = [
-  { n: '01', label: 'Projects', to: '/projects', title: 'Connected lead journeys', desc: 'Explore the details.', img: '/dental-flow.svg' },
+  { n: '01', label: 'AI Video Projects', to: '/ai-video-projects', title: 'AI video advertisements', desc: 'Explore the section.' },
   { n: '02', label: 'Services', to: '/services', title: 'CRM, funnels & automation', desc: 'Explore the details.', Icon: Stack },
   { n: '03', label: 'Showcase', to: '/showcase', title: 'Dental consultation flow', desc: 'Explore the details.', Icon: Coffee, accent: true },
   { n: '04', label: 'Background', to: '/testimonials', title: 'Ecommerce & operations', desc: 'Explore the details.', img: profile.avatarSrc },
   { n: '05', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'Building practical systems from Cebu.', img: profile.avatarSrc },
+  { n: '06', label: 'AI Video Blueprint', to: '/ai-video-blueprint', title: 'From idea to final edit', desc: 'Explore my five-step workflow.', Icon: FlowArrow },
 ] as const
 
 export function HomeExplore() {
@@ -66,8 +66,8 @@ export function HomeExplore() {
       <ul className="htiles" role="list">
         {TILES.map((t) => (
           <li key={t.to}>
-            <Link to={t.to} aria-haspopup={t.to === '/projects' ? 'dialog' : undefined} onClick={event => { if (t.to === '/projects') { event.preventDefault(); openProjectGallery(event.currentTarget) } }} className={`htile${'accent' in t && t.accent ? ' htile--accent' : ''}`}>
-              {t.to === '/projects' ? (<span className="htile__media htile__media--stack"><ProjectPageStack /></span>) : 'img' in t ? (
+            <Link to={t.to} className={`htile${'accent' in t && t.accent ? ' htile--accent' : ''}`}>
+              {t.to === '/ai-video-projects' ? (<span className="htile__media htile__media--video"><AIVideoArtwork /></span>) : 'img' in t ? (
                 <span className="htile__media"><img className="htile__img" src={t.img} alt="" loading="lazy" /></span>
               ) : (
                 <span className="htile__media htile__glyph"><t.Icon size={52} weight="duotone" aria-hidden="true" /></span>

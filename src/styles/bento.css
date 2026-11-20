@@ -369,9 +369,7 @@
   flex-direction: column;
   gap: 10px;
   animation: bento-drift-up 20s linear infinite;
-  animation-play-state: paused;
 }
-.bento__card:hover .bento__reviews-track { animation-play-state: running; }
 .bento__review {
   display: flex;
   flex-direction: column;

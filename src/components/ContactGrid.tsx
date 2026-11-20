@@ -79,7 +79,7 @@ export default function ContactGrid() {
             </h2>
           </div>
 
-          <ul className="cgrid__faqs" role="list">
+          <ul className="cgrid__faqs" role="list" aria-label="Frequently asked questions" tabIndex={0} data-lenis-prevent>
             {FAQS.map((f, i) => {
               const isOpen = openFaq === i
               return (

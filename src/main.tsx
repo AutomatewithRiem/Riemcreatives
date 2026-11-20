@@ -9,6 +9,8 @@ import { restorePrefs } from '@/lib/a11y'
 
 // Every route but Home is its own chunk: the first visit only pays for Home.
 const ProjectsView = lazy(() => import('@/views/ProjectsView'))
+const AIVideoProjects = lazy(() => import('@/views/AIVideoProjects'))
+const AIVideoBlueprint = lazy(() => import('@/views/AIVideoBlueprint'))
 const ServicesView = lazy(() => import('@/views/ServicesView'))
 const ShowcaseView = lazy(() => import('@/views/ShowcaseView'))
 const TestimonialsGrid = lazy(() => import('@/components/TestimonialsGrid'))
@@ -48,6 +50,7 @@ import './styles/mobile-pass.css'
 // Last: the perf tiers only ever turn things OFF, so they must win.
 import './styles/perf.css'
 import './styles/riem.css'
+import './styles/ai-video-projects.css'
 
 // Re-apply this tab's performance verdict before the first paint, so a
 // downgraded visitor never sees the expensive layers flash back on reload.
@@ -66,6 +69,8 @@ createRoot(container).render(
         <Route element={<App />}>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<ProjectsView />} />
+          <Route path="/ai-video-projects" element={<AIVideoProjects />} />
+          <Route path="/ai-video-blueprint" element={<AIVideoBlueprint />} />
           <Route path="/services" element={<ServicesView />} />
           <Route path="/showcase" element={<ShowcaseView />} />
           <Route path="/testimonials" element={<TestimonialsGrid />} />

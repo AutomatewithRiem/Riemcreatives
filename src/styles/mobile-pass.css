@@ -131,8 +131,8 @@ html { -webkit-tap-highlight-color: transparent; }
   .home .tools-marquee__img { width: 26px; height: 26px; }
   .home .tools-marquee__label {
     max-width: 70px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    text-align: center;
     color: var(--tools-label);
   }
 

@@ -4,6 +4,7 @@ import ThemeGlyph from './ThemeGlyph'
 import {
   HomeIcon,
   FolderIcon,
+  VideoIcon,
   StackIcon,
   CupIcon,
   StarIcon,
@@ -28,6 +29,7 @@ import VisitCounter from './VisitCounter'
 export const RAIL_LINKS = [
   { label: 'Home', to: '/', Icon: HomeIcon },
   { label: 'Projects', to: '/projects', Icon: FolderIcon },
+  { label: 'AI Video Projects', to: '/ai-video-projects', Icon: VideoIcon },
   { label: 'Services', to: '/services', Icon: StackIcon },
   { label: 'Showcase', to: '/showcase', Icon: CupIcon },
   { label: 'Background', to: '/testimonials', Icon: StarIcon },

@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   FolderOpen,
+  FilmSlate,
   User,
-  Robot,
+  FlowArrow,
   Medal,
   Stack,
   Quotes,
@@ -15,9 +16,8 @@ import {
   AppWindow,
 } from '@/components/slab'
 
-import { aiStack, type StackNode } from '@/data/ai-stack'
-import ProjectPageStack from './ProjectPageStack'
-import { openProjectGallery } from './ProjectGallery'
+import { videoBlueprint } from '@/data/video-blueprint'
+import AIVideoArtwork from './AIVideoArtwork'
 
 /**
  * Home's showcase: one card per rail view, each an index of what that view
@@ -39,6 +39,7 @@ const OFFERS = [
 ] as const
 
 const CLIENTS = [
+  { name: 'AI Image/Video Ads Generation', role: 'Creative content for sales', work: 'Ads designed to capture attention and turn interest into sales.' },
   { name: 'Funnel Design', role: '1 year of experience', work: 'Funnels · Landing pages · Lead capture' },
   { name: 'HighLevel CRM & Automation', role: '6 months of experience', work: 'CRM systems · Workflows · AI automation' },
   { name: 'Amazon product research', role: 'Private client work', work: 'Research · Ecommerce · Operations' },
@@ -48,11 +49,6 @@ const CLIENTS = [
   { name: 'Roger', role: 'Professional reference', work: 'rmuscarello@marketfinds365.com' },
 ]
 
-
-/** The AI systems as a flat list: every leaf of the Projects tree, in order. */
-const leaves = (n: StackNode): StackNode[] =>
-  n.children?.length ? n.children.flatMap(leaves) : [n]
-const AI_BUILDS = leaves(aiStack)
 
 function CardHead({
   Icon,
@@ -78,16 +74,14 @@ function CardHead({
 }
 
 export default function HomeBento() {
-  const half = Math.ceil(AI_BUILDS.length / 2)
-  const toolRows = [AI_BUILDS.slice(0, half), AI_BUILDS.slice(half)]
-
   return (
     <nav className="bento" aria-label="Explore the portfolio">
-      {/* Projects: real pages unfold through a three-dimensional stack. */}
-      <button type="button" onClick={event => openProjectGallery(event.currentTarget)} aria-haspopup="dialog" className="bento__card bento__card--projects">
-        <CardHead Icon={FolderOpen} title="Projects" desc="CRM journeys & funnels, brought together." />
-        <div className="bento__media"><ProjectPageStack /></div>
-      </button>
+      <Link to="/ai-video-projects" className="bento__card bento__card--projects bento__card--video">
+        <CardHead Icon={FilmSlate} title="AI Video Projects" desc="AI-created advertisements, from concept to final cut." />
+        <div className="bento__media video-teaser">
+          <AIVideoArtwork />
+        </div>
+      </Link>
 
       {/* About: one human-and-technology portrait. */}
       <Link to="/about" className="bento__card bento__card--about">
@@ -97,29 +91,18 @@ export default function HomeBento() {
         </div>
       </Link>
 
-      {/* AI builds: the systems from the Projects tree, two chip rows
-          scrolling against each other. */}
-      <Link to="/projects" className="bento__card bento__card--ai">
-        <CardHead Icon={Robot} title="Connected Systems" desc="Workflows, integrations and AI tools." />
-        <div className="bento__media bento__chips" aria-hidden="true">
-          {toolRows.map((row, r) => (
-            <div key={r} className="bento__chip-row" data-dir={r ? 'right' : 'left'}>
-              <div className="bento__chip-track">
-                {[...row, ...row].map((n, i) => (
-                  <span key={`${n.id}-${i}`} className="bento__chip" data-status={n.status}>
-                    <n.Icon size={15} weight="duotone" />
-                    {n.name}
-                  </span>
-                ))}
-              </div>
-            </div>
+      <Link to="/ai-video-blueprint" className="bento__card bento__card--ai bento__card--blueprint">
+        <CardHead Icon={FlowArrow} title="AI Video Blueprint" desc="From first idea to final edit." />
+        <ol className="bento__media blueprint-mini">
+          {videoBlueprint.map((step, i) => (
+            <li key={step.title}><span aria-hidden="true">{i + 1}</span><b>{step.title}</b></li>
           ))}
-        </div>
+        </ol>
       </Link>
 
       {/* Credentials: the badge that matters, on its plate. */}
       <Link to="/about" className="bento__card bento__card--creds">
-        <CardHead Icon={Medal} title="Experience" desc="Funnel design, HighLevel CRM & AI automation." />
+        <CardHead Icon={Medal} title="Experience" desc="Funnel design, HighLevel CRM, AI Automation & AI Image/Video Ads Generation." />
         <div className="bento__media bento__badge" aria-hidden="true">
           <span className="bento__badge-ring">
             <img src="/experience-mark.svg" alt="" width={72} height={72} />
@@ -154,7 +137,7 @@ export default function HomeBento() {
 
       {/* Testimonials: client cards drifting up a clipped column. */}
       <Link to="/testimonials" className="bento__card bento__card--quotes">
-        <CardHead Icon={Quotes} title="Background" desc="My approach to HighLevel CRM & automation." />
+        <CardHead Icon={Quotes} title="Background" desc="My approach to HighLevel CRM, AI Automation & AI Image/Video Ads Generation." />
         <div className="bento__media bento__reviews" aria-hidden="true">
           <div className="bento__reviews-track">
             {[...CLIENTS, ...CLIENTS].map((c, i) => (

@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { carouselProjects } from '@/data/carousel-projects'
 import { A11Y_EVENT, motionReduced } from '@/lib/a11y'
 
@@ -10,6 +10,28 @@ export default function ProjectSpinner({ onChoose }: { onChoose: (href: string) 
   const [focused, setFocused] = useState(false)
   const [reduced, setReduced] = useState(false)
   const count = carouselProjects.length
+  const stageRef = useRef<HTMLDivElement>(null)
+  const positionRef = useRef(0)
+  const activeRef = useRef(0)
+  const paintPosition = useCallback((position: number) => {
+    positionRef.current = (position + count) % count
+    const cards = stageRef.current?.querySelectorAll<HTMLButtonElement>('.project-spinner__card')
+    cards?.forEach((card, i) => {
+      const offset = ((i - positionRef.current + count * 1.5) % count) - count / 2
+      const visible = Math.abs(offset) < 3
+      card.style.setProperty('--spin-angle', `${offset * 45}deg`)
+      card.style.opacity = String(Math.max(0, Math.min(1, 3 - Math.abs(offset))))
+      card.style.pointerEvents = visible ? 'auto' : 'none'
+      card.setAttribute('aria-hidden', String(!visible))
+      card.tabIndex = visible ? 0 : -1
+    })
+    const nextActive = Math.round(positionRef.current) % count
+    if (nextActive !== activeRef.current) {
+      activeRef.current = nextActive
+      setActive(nextActive)
+    }
+  }, [count])
+  useLayoutEffect(() => { paintPosition(positionRef.current) }, [paintPosition])
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
     const sync = () => setReduced(media.matches || motionReduced())
@@ -18,17 +40,23 @@ export default function ProjectSpinner({ onChoose }: { onChoose: (href: string) 
   }, [])
   useEffect(() => {
     if (paused || interacting || focused || reduced) return
-    const timer = setInterval(() => { if (!document.hidden) setActive(i => (i + 1) % count) }, 3000)
-    return () => clearInterval(timer)
-  }, [paused, interacting, focused, reduced, count])
-  const step = (direction: number) => setActive(i => (i + direction + count) % count)
+    let frame = 0
+    let previous = 0
+    const tick = (now: number) => {
+      // Three seconds per project, without the old stop between transitions.
+      if (previous && !document.hidden) paintPosition(positionRef.current + Math.min(now - previous, 64) / 3000)
+      previous = now
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [paused, interacting, focused, reduced, paintPosition])
+  const step = (direction: number) => paintPosition(Math.round(positionRef.current) + direction)
   return <section className="project-spinner" aria-label="Spinning project carousel" aria-roledescription="carousel">
     <header><h2>Explore my projects</h2><p>Browse the spinning carousel, or scroll down to see every project individually.</p></header>
-    <div className="project-spinner__stage" onPointerEnter={() => setInteracting(true)} onPointerLeave={() => setInteracting(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
+    <div ref={stageRef} className="project-spinner__stage" onPointerEnter={event => { if (event.pointerType !== 'touch') setInteracting(true) }} onPointerLeave={() => setInteracting(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
       {carouselProjects.map((item, i) => {
-        const offset = ((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2)
-        const visible = Math.abs(offset) <= 3
-        return <button key={item.href} className="project-spinner__card" type="button" data-active={offset === 0} aria-hidden={!visible} tabIndex={visible ? 0 : -1} aria-label={`Open ${item.title}`} style={{ '--spin-angle': `${offset * 45}deg`, opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none' } as CSSProperties} onClick={() => onChoose(item.href)}>
+        return <button key={item.href} className="project-spinner__card" type="button" data-active={i === active} aria-label={`Open ${item.title}`} onClick={() => onChoose(item.href)}>
           <img src={item.image} alt="" loading="lazy" /><span>{item.title}</span><small>{item.kind}</small>
         </button>
       })}

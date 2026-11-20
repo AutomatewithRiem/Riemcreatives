@@ -15,7 +15,9 @@ const STEPS = [
   { title: 'Notify the team', detail: 'Booking handoff', tool: 'Zapier → Slack', logo: '/icons/slack.svg', Icon: EnvelopeSimple },
 ] as const
 const EDGES = [[0,1],[1,2],[2,3],[3,4],[3,5],[3,6]] as const
-const TIMES = [0,700,1400,2600,3400,3800,4200]
+const INTRO_DURATION_MS = 2000
+const EXIT_DURATION_MS = 250
+const TIMES = [100,300,500,800,1050,1200,1350]
 const shouldRun = typeof window !== 'undefined' && window.location.pathname === '/' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !motionReduced()
 if (shouldRun) document.documentElement.classList.add('is-intro', 'is-intro-head')
 const release = () => document.documentElement.classList.remove('is-intro', 'is-intro-head')
@@ -61,9 +63,9 @@ export default function IntroOverlay() {
   useEffect(() => {
     if (!shouldRun) { release(); return }
     document.documentElement.classList.add('is-intro', 'is-intro-head')
-    const timers = TIMES.map((time,i) => window.setTimeout(()=>setStep(i),time+250))
-    timers.push(window.setTimeout(()=>setLeaving(true),5200))
-    timers.push(window.setTimeout(()=>{ release(); setGone(true) },5700))
+    const timers = TIMES.map((time,i) => window.setTimeout(()=>setStep(i),time))
+    timers.push(window.setTimeout(()=>setLeaving(true),INTRO_DURATION_MS-EXIT_DURATION_MS))
+    timers.push(window.setTimeout(()=>{ release(); setGone(true) },INTRO_DURATION_MS))
     const onKey = (e: KeyboardEvent) => { if (e.key==='Escape') { release(); setGone(true) } }
     window.addEventListener('keydown',onKey)
     return () => { timers.forEach(clearTimeout); window.removeEventListener('keydown',onKey); release() }
