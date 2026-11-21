@@ -24,6 +24,7 @@ export function HomeProfile() {
         <span className="hprofile__name">
           {profile.name}
         </span>
+        <span className="hprofile__role">{profile.role}</span>
         <span className="hprofile__handle">
           {profile.handle}
         </span>

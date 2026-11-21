@@ -7,7 +7,7 @@ import ProjectsShowcase from './ProjectsShowcase'
 import WorkflowProjects from './WorkflowProjects'
 
 const PORTFOLIO = 'https://drive.google.com/drive/folders/17AuRvto-oqrAgaaXED7a20bb4FQP2ToT?usp=sharing'
-const RESUME = '/riem-lumapay-resume.pdf?v=2026-11'
+const RESUME = '/riem-lumapay-resume.pdf?v=2026-11-21-marketing'
 
 function Page({ eyebrow, title, intro, children, feature }: { eyebrow: string; title: string; intro: string; children: ReactNode; feature?: ReactNode }) {
   return <section className={`pgrid resume-page${feature ? ' resume-page--projects' : ''}`} data-lenis-prevent={feature ? true : undefined} aria-label={eyebrow}>
@@ -96,8 +96,8 @@ export function Services() {
   </Page>
 }
 export function About() {
-  return <Page eyebrow="About" title="Hi, I’m Riem." intro="AI Video Creator & Funnel Builder · Cebu, Philippines">
-    <div className="resume-about"><div><span className="resume-kicker">RIEMEIEREYOUNG V. LUMAPAY</span><p>AI Video Creator &amp; Funnel Builder</p><h2>From First Frame to Follow-Up</h2><p>I create the ad that earns the click.<br/>And build what happens next.</p><p>I turn business ideas into cinematic AI ads, then build the landing pages, booking flows, and email follow-ups behind them. From the first frame to the first reply, I make sure someone who’s interested knows exactly what to do next.</p><div className="resume-facts"><p><b>6 months</b><span>AI Video Creator</span></p><p><b>1 year</b><span>Funnel Design</span></p><p><b>6 months</b><span>HighLevel CRM, Automation & AI Automation</span></p><p><b>3 years</b><span>Amazon research & virtual assistance</span></p></div><div className="resume-links"><Action href={RESUME}>Download resume</Action></div></div><img className="resume-portrait" src={profile.avatarSrc} alt={profile.name} /></div>
+  return <Page eyebrow="About" title="Hi, I’m Riem." intro="AI Video Creator & Marketing Strategist · Cebu, Philippines">
+    <div className="resume-about"><div><span className="resume-kicker">RIEMEIEREYOUNG V. LUMAPAY</span><p>{profile.role}</p><p>{profile.handle}</p><h2>From First Frame to Follow-Up</h2><p>I create the ad that earns the click.<br/>And build what happens next.</p><p>I turn business ideas into cinematic AI ads, then build the landing pages, booking flows, and email follow-ups behind them. From the first frame to the first reply, I make sure someone who’s interested knows exactly what to do next.</p><div className="resume-facts"><p><b>6 months</b><span>AI Video Creator</span></p><p><b>1 year</b><span>Funnel Design</span></p><p><b>6 months</b><span>HighLevel CRM, Automation & AI Automation</span></p><p><b>3 years</b><span>Amazon research & virtual assistance</span></p></div><div className="resume-links"><Action href={RESUME}>Download resume</Action></div></div><img className="resume-portrait" src={profile.avatarSrc} alt={profile.name} /></div>
   </Page>
 }
 export function Background() {

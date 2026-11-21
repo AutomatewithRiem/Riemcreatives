@@ -470,3 +470,7 @@ html[data-perf='low'] .home__cta-nerve rect { animation: none; }
 .project-gallery { overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
 @media(max-width:600px) { .project-spinner__stage { --spin-radius: 175px; --spin-width: 156px; height: 405px; perspective: 850px; } .project-spinner__card { top: 55px; height: 250px; } .project-spinner__card span { font-size: 11px; } .project-spinner__controls { gap: 8px; } .project-spinner__controls button { padding: 9px 12px; font-size: 12px; } }
 @media(prefers-reduced-motion:reduce) { .project-spinner__card { transition: none; } }
+
+/* Professional title and supporting services. */
+.rail__role { margin: 12px 0 6px; font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center; }
+.hprofile__role { display: block; margin: 4px 0; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: normal; }

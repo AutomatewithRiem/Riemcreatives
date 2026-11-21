@@ -48,8 +48,8 @@ export type Profile = {
 export const profile: Profile = {
   name: 'Riemeiereyoung V. Lumapay',
   firstName: 'Riem',
-  handle: 'AI Agents, AI Automation & AI Image/Video Ads Generation',
-  role: 'AI Agents, AI Automation & AI Image/Video Ads Generation',
+  handle: 'AI Video Ads · Sales Funnels · AI Agents & Automation',
+  role: 'AI Video Creator & Marketing Strategist',
   avatarSrc: '/riem-portrait-suit.png',
   verifiedLabel: 'Portfolio profile',
   email: 'riemeiereyoung20@gmail.com',
@@ -64,7 +64,7 @@ export const profile: Profile = {
   // Keep it short: two halves, 5-8 words total.
   displayName: { line1: 'More time for your vision.', line2: 'Less time on repetition.' },
   hero: {
-    body: 'I build connected systems that handle routine work and give you room to scale. I also create AI image and video ads designed to capture attention and turn interest into sales.',
+    body: 'I combine AI video creation with marketing strategy to help your brand reach the right people and turn interest into sales. From audience-focused ads to sales funnels, AI agents, and automated follow-up, I build a clear path from the first view to the next step.',
     portraitSrc: '/riem-portrait-suit.png',
     portraitAlt: 'Riemeiereyoung V. Lumapay',
   },

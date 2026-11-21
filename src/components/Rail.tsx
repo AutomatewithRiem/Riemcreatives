@@ -59,6 +59,7 @@ export default function Rail() {
         <h2 className="rail__name">
           {profile.name}
         </h2>
+        <p className="rail__role">{profile.role}</p>
         <p className="rail__handle">
           {profile.handle}
         </p>
