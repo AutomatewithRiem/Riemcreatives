@@ -50,7 +50,7 @@ export const profile: Profile = {
   firstName: 'Riem',
   handle: 'AI Video Ads · Sales Funnels · AI Agents & Automation',
   role: 'AI Video Creator & Marketing Strategist',
-  avatarSrc: '/riem-portrait-suit.png',
+  avatarSrc: '/riem-half-body.jpg',
   verifiedLabel: 'Portfolio profile',
   email: 'riemeiereyoung20@gmail.com',
   location: 'Cebu, Philippines',
@@ -65,7 +65,7 @@ export const profile: Profile = {
   displayName: { line1: 'More time for your vision.', line2: 'Less time on repetition.' },
   hero: {
     body: 'I combine AI video creation with marketing strategy to help your brand reach the right people and turn interest into sales. From audience-focused ads to sales funnels, AI agents, and automated follow-up, I build a clear path from the first view to the next step.',
-    portraitSrc: '/riem-portrait-suit.png',
+    portraitSrc: '/riem-half-body.jpg',
     portraitAlt: 'Riemeiereyoung V. Lumapay',
   },
   socials: [
