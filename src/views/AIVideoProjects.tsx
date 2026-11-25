@@ -47,14 +47,14 @@ function VideoViewer({ videos, initialId, onClose }: { videos: VideoProject[]; i
       <div className="video-viewer__player">
         <video ref={player} key={video.id} src={video.src} poster={video.poster} aria-label={video.title} controls autoPlay playsInline preload="metadata" onError={() => setFailedId(video.id)} />
       </div>
-      {failedId === video.id && <p className="video-viewer__error" role="alert">This video couldn’t load. You can open the original in Google Drive below.</p>}
+      {failedId === video.id && <p className="video-viewer__error" role="alert">This video couldn’t load. Please try again.</p>}
       <footer className="video-viewer__footer">
         <div className="video-viewer__navigation">
           <button type="button" onClick={() => setIndex(value => value - 1)} disabled={index === 0} aria-label="Previous video"><ArrowLeft size={20} /></button>
           <span aria-live="polite">{index + 1} / {videos.length}</span>
           <button type="button" onClick={() => setIndex(value => value + 1)} disabled={index === videos.length - 1} aria-label="Next video"><ArrowRight size={20} /></button>
         </div>
-        <a href={`https://drive.google.com/file/d/${video.id}/view`} target="_blank" rel="noreferrer">Open in Google Drive <ArrowUpRight size={18} /></a>
+        {video.driveFileId && <a href={`https://drive.google.com/file/d/${video.driveFileId}/view`} target="_blank" rel="noreferrer">Open in Google Drive <ArrowUpRight size={18} /></a>}
       </footer>
     </dialog>
   )

@@ -1,6 +1,7 @@
 export interface VideoProject {
   id: string
   title: string
+  driveFileId?: string
   filename: string
   src: string
   collection?: string
@@ -14,10 +15,50 @@ export interface VideoProject {
 
 export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFnKV5UFYUBW8d3cfxHh4Io1cl'
 
-// The Drive file IDs also identify each project's player and original file.
+// Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
+{
+  "id": "olivenzauber-claymation",
+  "title": "OlivenZauber Claymation",
+  "filename": "OlivenZauber_Claymation_16x9_Lumapay.mp4",
+  "src": "/videos/olivenzauber-claymation.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/olivenzauber-claymation.jpg",
+  "duration": 14.0,
+  "width": 1280,
+  "height": 720,
+  "modifiedAt": "2026-11-24T10:12:34.218032+00:00",
+  "sizeBytes": 838831
+},
+{
+  "id": "ad1",
+  "title": "AD1",
+  "filename": "AD1.mp4",
+  "src": "/videos/ad1.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/ad1.jpg",
+  "duration": 81.9,
+  "width": 720,
+  "height": 1280,
+  "modifiedAt": "2026-11-23T14:20:35.010770+00:00",
+  "sizeBytes": 10763681
+},
+{
+  "id": "ad3",
+  "title": "AD3",
+  "filename": "AD3.mp4",
+  "src": "/videos/ad3.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/ad3.jpg",
+  "duration": 83.633333,
+  "width": 720,
+  "height": 1280,
+  "modifiedAt": "2026-11-23T10:59:59.785360+00:00",
+  "sizeBytes": 10377178
+},
   {
     id: '1uvjGuk7A8mStTjU2kGT3xFY2qy6KF9JW',
+    driveFileId: '1uvjGuk7A8mStTjU2kGT3xFY2qy6KF9JW',
     title: 'Claymation Ads',
     filename: 'Claymation Ads.mp4',
     src: '/videos/1uvjGuk7A8mStTjU2kGT3xFY2qy6KF9JW.mp4',
@@ -31,6 +72,7 @@ export const videoProjects: VideoProject[] = [
   },
   {
     id: '1KHINb2j8f-YMGmesYewwU0GX_zAOyPQ-',
+    driveFileId: '1KHINb2j8f-YMGmesYewwU0GX_zAOyPQ-',
     title: 'JISULIFE UGC Ads',
     filename: 'JISULIFE UGC ADS.mp4',
     src: '/videos/1KHINb2j8f-YMGmesYewwU0GX_zAOyPQ-.mp4',
@@ -44,6 +86,7 @@ export const videoProjects: VideoProject[] = [
   },
   {
     id: '1QfUnVuINSnlJdN7yGosmeeuARzBbAbRd',
+    driveFileId: '1QfUnVuINSnlJdN7yGosmeeuARzBbAbRd',
     title: 'Money Heist',
     filename: 'Money Heist FINAL.mp4',
     src: '/videos/1QfUnVuINSnlJdN7yGosmeeuARzBbAbRd.mp4',
@@ -57,6 +100,7 @@ export const videoProjects: VideoProject[] = [
   },
   {
     id: '1dEA07kwgU1bFQfWYhK9nkP1fXSseuWdV',
+    driveFileId: '1dEA07kwgU1bFQfWYhK9nkP1fXSseuWdV',
     title: 'UGC Ads Walkthrough',
     filename: 'UGC ADS WALKTHROUGH.mp4',
     src: '/videos/1dEA07kwgU1bFQfWYhK9nkP1fXSseuWdV.mp4',
@@ -70,6 +114,7 @@ export const videoProjects: VideoProject[] = [
   },
   {
     id: '1YKU4Ya-DR_2CqtEv0u9Z6uvnFx6fKDoz',
+    driveFileId: '1YKU4Ya-DR_2CqtEv0u9Z6uvnFx6fKDoz',
     title: 'Walkthrough',
     filename: 'Walkthrough.mp4',
     src: '/videos/1YKU4Ya-DR_2CqtEv0u9Z6uvnFx6fKDoz.mp4',
