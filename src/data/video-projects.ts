@@ -18,6 +18,45 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "betterblend-hook-1",
+  "title": "BetterBlend — Hook 1",
+  "filename": "BetterBlend - Hook 1.mp4",
+  "src": "/videos/betterblend-hook-1.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/betterblend-hook-1.jpg",
+  "duration": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "modifiedAt": "2026-11-27T18:25:25.396234+00:00",
+  "sizeBytes": 11856470
+},
+{
+  "id": "betterblend-hook-2",
+  "title": "BetterBlend — Hook 2",
+  "filename": "BetterBlend - Hook 2.mp4",
+  "src": "/videos/betterblend-hook-2.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/betterblend-hook-2.jpg",
+  "duration": 59.2,
+  "width": 1080,
+  "height": 1920,
+  "modifiedAt": "2026-11-27T18:37:31.360456+00:00",
+  "sizeBytes": 13879707
+},
+{
+  "id": "betterblend-hook-3",
+  "title": "BetterBlend — Hook 3",
+  "filename": "BetterBlend - Hook 3.mp4",
+  "src": "/videos/betterblend-hook-3.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/betterblend-hook-3.jpg",
+  "duration": 62.6,
+  "width": 1080,
+  "height": 1920,
+  "modifiedAt": "2026-11-27T18:37:36.110652+00:00",
+  "sizeBytes": 13232627
+},
+{
   "id": "olivenzauber-claymation",
   "title": "OlivenZauber Claymation",
   "filename": "OlivenZauber_Claymation_16x9_Lumapay.mp4",
