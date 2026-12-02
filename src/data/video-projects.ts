@@ -18,6 +18,19 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "pure-form-creatine-skeleton-3d",
+  "title": "Pure Form Creatine \u2014 Skeleton 3D Ad",
+  "filename": "HyperFrames Edit_2026-12-01_16-32-08.mp4",
+  "src": "/videos/pure-form-creatine-skeleton-3d.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/pure-form-creatine-skeleton-3d.jpg",
+  "duration": 60,
+  "width": 720,
+  "height": 1280,
+  "modifiedAt": "2026-12-02T03:24:37.595016+00:00",
+  "sizeBytes": 13923200
+},
+{
   "id": "betterblend-hook-1",
   "title": "BetterBlend — Hook 1",
   "filename": "BetterBlend - Hook 1.mp4",
