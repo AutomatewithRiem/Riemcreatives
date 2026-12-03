@@ -18,6 +18,19 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "daily-plus",
+  "title": "Daily Plus — 3D Animated Ad",
+  "filename": "Daily Plus - Finished Ad.mp4",
+  "src": "/videos/daily-plus.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/daily-plus.jpg",
+  "duration": 61.333334,
+  "width": 720,
+  "height": 1280,
+  "modifiedAt": "2026-12-03T08:36:27.347094+00:00",
+  "sizeBytes": 11060889
+},
+{
   "id": "pure-form-creatine-skeleton-3d",
   "title": "Pure Form Creatine \u2014 Skeleton 3D Ad",
   "filename": "HyperFrames Edit_2026-12-01_16-32-08.mp4",
