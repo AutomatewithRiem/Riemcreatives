@@ -18,6 +18,19 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "cali-break-the-surface",
+  "title": "Cali — Break the Surface",
+  "filename": "cali-break-the-surface-lewis-animated-15s.mp4",
+  "src": "/videos/cali-break-the-surface.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/cali-break-the-surface.jpg",
+  "duration": 15,
+  "width": 720,
+  "height": 1280,
+  "modifiedAt": "2026-12-04T18:15:33.956877+00:00",
+  "sizeBytes": 11103776
+},
+{
   "id": "daily-plus",
   "title": "Daily Plus — 3D Animated Ad",
   "filename": "Daily Plus - Finished Ad.mp4",
