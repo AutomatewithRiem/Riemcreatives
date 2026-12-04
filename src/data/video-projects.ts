@@ -18,6 +18,19 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "pure-form-entrance-cut",
+  "title": "Pure Form Creatine — Entrance Cut",
+  "filename": "pure-form-entrance-cut.mp4",
+  "src": "/videos/pure-form-entrance-cut.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/pure-form-entrance-cut.jpg",
+  "duration": 41.791667,
+  "width": 720,
+  "height": 1280,
+  "modifiedAt": "2026-12-04T21:24:40.259456+00:00",
+  "sizeBytes": 7555450
+},
+{
   "id": "cali-break-the-surface",
   "title": "Cali — Break the Surface",
   "filename": "cali-break-the-surface-lewis-animated-15s.mp4",
