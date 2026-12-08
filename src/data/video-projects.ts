@@ -18,6 +18,19 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "flying-park-angle2",
+  "title": "Flying Park — Angle 2",
+  "filename": "flying-park-angle2.mp4",
+  "src": "/videos/flying-park-angle2.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/flying-park-angle2.jpg",
+  "duration": 32.293833,
+  "width": 720,
+  "height": 1280,
+  "modifiedAt": "2026-12-08T19:17:31.182463+00:00",
+  "sizeBytes": 11347487
+},
+{
   "id": "flying-park-ai-ugc",
   "title": "Flying Park — AI UGC Ad",
   "filename": "flying-park-a02-edit-v3.mp4",
