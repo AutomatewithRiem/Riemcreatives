@@ -18,6 +18,32 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "a2amazing-talking-head",
+  "title": "A2Amazing — Talking Head Reel",
+  "filename": "a2amazing-reel-v1.mp4",
+  "src": "/videos/a2amazing-talking-head.mp4",
+  "collection": "Talking Head",
+  "poster": "/video-posters/a2amazing-talking-head.jpg",
+  "duration": 40.0,
+  "width": 1080,
+  "height": 1920,
+  "modifiedAt": "2026-12-09T16:17:20.101992+00:00",
+  "sizeBytes": 15303398
+},
+{
+  "id": "lance-talking-head",
+  "title": "Lance — Talking Head Reel",
+  "filename": "reel-4-lance-v2.mp4",
+  "src": "/videos/lance-talking-head.mp4",
+  "collection": "Talking Head",
+  "poster": "/video-posters/lance-talking-head.jpg",
+  "duration": 31.9,
+  "width": 1080,
+  "height": 1920,
+  "modifiedAt": "2026-12-08T23:30:13.624580+00:00",
+  "sizeBytes": 19835049
+},
+{
   "id": "flying-park-angle2",
   "title": "Flying Park — Angle 2",
   "filename": "flying-park-angle2.mp4",
