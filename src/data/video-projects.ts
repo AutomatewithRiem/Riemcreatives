@@ -18,6 +18,19 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
+  "id": "respeno-trial",
+  "title": "Respeno — 3D Animated Trial Ad",
+  "filename": "Respeno-trial-42s-9x16.mp4",
+  "src": "/videos/respeno-trial.mp4",
+  "collection": "Ads",
+  "poster": "/video-posters/respeno-trial.jpg",
+  "duration": 42.333333,
+  "width": 1080,
+  "height": 1920,
+  "modifiedAt": "2026-12-13T14:52:27.370834+00:00",
+  "sizeBytes": 16467314
+},
+{
   "id": "a2amazing-talking-head",
   "title": "A2Amazing — Talking Head Reel",
   "filename": "a2amazing-reel-v1.mp4",
