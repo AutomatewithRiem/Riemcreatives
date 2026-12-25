@@ -18,19 +18,6 @@ export const videoFolderUrl = 'https://drive.google.com/drive/folders/1Dg8QljHFn
 // Local video IDs identify players; Drive imports also retain their original file IDs.
 export const videoProjects: VideoProject[] = [
 {
-  "id": "lemuvia-night-driving-glasses",
-  "title": "Lemuvia — Night-Driving Glasses Trial Ad",
-  "filename": "Lemuvia_Rejean_9x16_v3-deai.mp4",
-  "src": "/videos/lemuvia-night-driving-glasses.mp4",
-  "collection": "Ads",
-  "poster": "/video-posters/lemuvia-night-driving-glasses.jpg",
-  "duration": 87.366667,
-  "width": 1080,
-  "height": 1920,
-  "modifiedAt": "2026-12-22T08:46:00Z",
-  "sizeBytes": 20244195
-},
-{
   "id": "frischwohl-v1-voiceover",
   "title": "Frischwohl — V1 Voiceover Ad",
   "filename": "Frischwohl_V1_Voiceover_1080.mp4",
